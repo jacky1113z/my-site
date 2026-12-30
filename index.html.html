@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>蔡浩介 JACKY（阿戒）｜從美髮創業到 AI 資安治理之路</title>
+  <style>
+    /* ==========================================================================
+       CSS 變數與主題設定（深色科技藍灰 / 淺色乾淨青藍）
+       ========================================================================== */
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --radius-sm: 0.5rem;
+      --radius-md: 0.875rem;
+      --radius-lg: 1.25rem;
+      --radius-full: 9999px;
+      --transition-fast: 0.2s ease;
+      --transition-normal: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1120px;
+      --header-height: 68px;
+    }
+
+    /* 淺色模式 */
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --border: #e2e8f0;
+
+      --bg-primary: var(--bg);
+      --bg-secondary: #f1f5f9;
+      --bg-card: var(--surface);
+      --bg-header: rgba(248, 250, 252, 0.9);
+      --text-primary: var(--text);
+      --text-secondary: var(--muted);
+      --text-muted: #64748b;
+      --border-color: var(--border);
+      --accent-primary: var(--accent);
+      --accent-secondary: #4f46e5;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --accent-text: #0369a1;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.12);
+      --hero-glow: radial-gradient(circle at 70% 20%, rgba(79, 70, 229, 0.11), transparent 55%),
+                   radial-gradient(circle at 20% 0%, rgba(2, 132, 199, 0.14), transparent 60%);
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-text: #b91c1c;
+    }
+
+    /* 深色模式（預設） */
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #1a243b;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #22d3ee;
+      --border: rgba(148, 163, 184, 0.22);
+
+      --bg-primary: var(--bg);
+      --bg-secondary: #111a2e;
+      --bg-card: var(--surface);
+      --bg-header: rgba(11, 17, 32, 0.9);
+      --text-primary: var(--text);
+      --text-secondary: var(--muted);
+      --text-muted: #94a3b8;
+      --border-color: var(--border);
+      --accent-primary: var(--accent);
+      --accent-secondary: #818cf8;
+      --accent-soft: rgba(34, 211, 238, 0.14);
+      --accent-text: #67e8f9;
+      --shadow-sm: 0 4px 12px rgba(2, 6, 23, 0.38);
+      --shadow-md: 0 14px 32px -8px rgba(2, 6, 23, 0.65);
+      --hero-glow: radial-gradient(circle at 75% 20%, rgba(129, 140, 248, 0.18), transparent 55%),
+                   radial-gradient(circle at 20% 0%, rgba(34, 211, 238, 0.18), transparent 60%);
+      --success-bg: rgba(16, 185, 129, 0.16);
+      --success-border: #34d399;
+      --success-text: #6ee7b7;
+      --error-text: #f87171;
+    }
+
+    /* ==========================================================================
+       基礎重置與排版設定
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      scroll-padding-top: var(--header-height);
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.75;
+      overflow-x: hidden;
+      transition: background-color var(--transition-normal), color var(--transition-normal);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 1.25rem;
+    }
+
+    .section {
+      padding-block: 4.25rem;
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 2.75rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 4vw, 2.25rem);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.01em;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* 捲動淡入動畫（IntersectionObserver 控制） */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       1. 固定頂部導覽列（Sticky Header）
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      height: var(--header-height);
+      background-color: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      transition: background-color var(--transition-normal), border-color var(--transition-normal);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      gap: 1rem;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-menu {
+      position: fixed;
+      top: var(--header-height);
+      left: 0;
+      right: 0;
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      padding: 1rem 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      transform: translateY(-120%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform var(--transition-normal), opacity var(--transition-normal);
+    }
+
+    .nav-menu.is-open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-link {
+      padding: 0.75rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--accent-primary);
+      background-color: var(--accent-soft);
+      outline: none;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .theme-icon-sun { display: none; }
+    .theme-icon-moon { display: block; }
+    [data-theme="light"] .theme-icon-sun { display: block; }
+    [data-theme="light"] .theme-icon-moon { display: none; }
+
+    .theme-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 0.95rem;
+      margin-top: 0.5rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .theme-pill-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* 背景音樂控制（Header 緊湊按鈕 + 行動版優先懸浮膠囊） */
+    .audio-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      height: 42px;
+      padding: 0 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .audio-btn:hover,
+    .audio-btn:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+      outline: none;
+    }
+
+    .audio-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.16);
+    }
+
+    .audio-btn-label {
+      display: none;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      width: 14px;
+    }
+
+    .eq-bars span {
+      flex: 1;
+      height: 4px;
+      border-radius: 2px;
+      background-color: currentColor;
+      transition: height 0.2s ease, opacity 0.2s ease;
+      opacity: 0.45;
+    }
+
+    .eq-bars span:nth-child(2) { height: 8px; }
+    .eq-bars span:nth-child(3) { height: 5px; }
+
+    [aria-pressed="true"] .eq-bars span {
+      opacity: 1;
+      animation: eqPulse 0.9s ease-in-out infinite;
+    }
+
+    [aria-pressed="true"] .eq-bars span:nth-child(2) { animation-delay: 0.18s; }
+    [aria-pressed="true"] .eq-bars span:nth-child(3) { animation-delay: 0.36s; }
+
+    @keyframes eqPulse {
+      0%, 100% { height: 3px; }
+      50% { height: 12px; }
+    }
+
+    .audio-pill-dock {
+      position: fixed;
+      left: 1rem;
+      bottom: 1rem;
+      z-index: 950;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.45rem;
+      max-width: calc(100vw - 5.5rem);
+    }
+
+    .audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .audio-pill:hover,
+    .audio-pill:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      outline: none;
+    }
+
+    .audio-pill[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+    }
+
+    .audio-status-toast {
+      padding: 0.45rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .audio-status-toast[data-state="error"] {
+      border-color: var(--error-text);
+      color: var(--error-text);
+    }
+
+    .menu-icon-close { display: none; }
+    .menu-toggle[aria-expanded="true"] .menu-icon-open { display: none; }
+    .menu-toggle[aria-expanded="true"] .menu-icon-close { display: block; }
+
+    /* ==========================================================================
+       2. 主視覺區（Hero Section）
+       ========================================================================== */
+    .hero {
+      position: relative;
+      padding-block: 3.5rem 3.5rem;
+      background-image: var(--hero-glow);
+      overflow: hidden;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 680px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .hero-media {
+      max-width: 440px;
+      width: 100%;
+      margin-inline: auto;
+    }
+
+    .image-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      box-shadow: var(--shadow-md);
+      cursor: zoom-in;
+      transition: transform var(--transition-normal), border-color var(--transition-fast), box-shadow var(--transition-normal);
+    }
+
+    .image-frame:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-primary);
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .image-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .image-zoom-hint {
+      position: absolute;
+      right: 0.85rem;
+      bottom: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-full);
+      background-color: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .profile-card-caption {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.7rem;
+    }
+
+    /* Pinterest 靈感參考卡片 */
+    .inspiration-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .inspiration-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .inspiration-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-secondary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .inspiration-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .pin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-full);
+      background-color: rgba(230, 0, 35, 0.12);
+      color: #f43f5e;
+      border: 1px solid rgba(244, 63, 94, 0.28);
+    }
+
+    .inspiration-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.2rem;
+      border-radius: var(--radius-md);
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .inspiration-link:hover {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* 原生 Lightbox 燈箱 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background-color: rgba(2, 6, 23, 0.9);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      max-width: min(92vw, 1080px);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 80vh;
+      width: auto;
+      height: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      background-color: var(--bg-card);
+    }
+
+    .lightbox-caption {
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background-color: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .lightbox-close:hover {
+      background-color: var(--accent-primary);
+      color: #0b1120;
+      transform: scale(1.06);
+    }
+
+    .hero-content {
+      max-width: 780px;
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      border-radius: var(--radius-full);
+      background-color: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: var(--accent-text);
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-secondary);
+      box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.2);
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 5.5vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.25rem;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.2vw, 1.15rem);
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 auto 2.25rem;
+      line-height: 1.85;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      justify-content: center;
+      align-items: stretch;
+      max-width: 360px;
+      margin-inline: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.6rem;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(6, 182, 212, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -6px rgba(6, 182, 212, 0.65);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       3. 關於我與核心優勢（About Section）
+       ========================================================================== */
+    .about-story {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .about-story p + p {
+      margin-top: 1rem;
+    }
+
+    .about-highlight {
+      margin-top: 1.25rem;
+      padding: 1rem 1.2rem;
+      border-left: 4px solid var(--accent-primary);
+      background-color: var(--accent-soft);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      background-color: var(--accent-soft);
+      color: var(--accent-primary);
+      display: grid;
+      place-items: center;
+      margin-bottom: 1.15rem;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-text {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    /* ==========================================================================
+       4. 跨界轉型時間軸（Journey Timeline Section）
+       ========================================================================== */
+    .timeline {
+      position: relative;
+      max-width: 820px;
+      margin-inline: auto;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 0.5rem;
+      bottom: 0.5rem;
+      left: 0.6rem;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary), var(--border-color));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.75rem;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -2rem;
+      top: 1.35rem;
+      width: 1.3rem;
+      height: 1.3rem;
+      border-radius: 50%;
+      background-color: var(--bg-primary);
+      border: 3px solid var(--accent-primary);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .timeline-item.is-current .timeline-dot {
+      background-color: var(--accent-secondary);
+      border-color: #ffffff;
+    }
+
+    .timeline-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-item.is-current .timeline-card {
+      border-color: var(--accent-primary);
+    }
+
+    .timeline-stage {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-full);
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+      margin-bottom: 0.65rem;
+    }
+
+    .timeline-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    /* ==========================================================================
+       5. AI 資安治理學習重點（互動篩選 Tabs）
+       ========================================================================== */
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
+      padding: 0.6rem 1.15rem;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .tab-btn.is-active {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 16px -4px rgba(6, 182, 212, 0.45);
+    }
+
+    .learning-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .learning-card.is-hidden {
+      display: none;
+    }
+
+    .learning-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      background-color: var(--accent-soft);
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.9rem;
+    }
+
+    /* ==========================================================================
+       6. 未來展望與自我期許（Vision Section）
+       ========================================================================== */
+    .vision-banner {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.14), rgba(6, 182, 212, 0.08));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      margin-bottom: 2.25rem;
+    }
+
+    .vision-quote {
+      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .plan-period {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .plan-list {
+      list-style: none;
+      margin-top: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .plan-list li {
+      position: relative;
+      padding-left: 1.25rem;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .plan-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent-secondary);
+    }
+
+    /* ==========================================================================
+       7. 聯絡與交流區（Contact Section）
+       ========================================================================== */
+    .contact-wrapper {
+      max-width: 640px;
+      margin-inline: auto;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    textarea.form-control {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .form-error {
+      display: none;
+      font-size: 0.84rem;
+      color: var(--error-text);
+      margin-top: 0.35rem;
+    }
+
+    .form-group.has-error .form-control {
+      border-color: var(--error-text);
+    }
+
+    .form-group.has-error .form-error {
+      display: block;
+    }
+
+    .form-success {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1rem 1.2rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .form-success.is-visible {
+      display: flex;
+    }
+
+    /* 社群連結列（聯絡區與頁尾共用） */
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.65rem 1.05rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-weight: 700;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .social-link-btn:hover,
+    .social-link-btn:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--accent-primary);
+      color: var(--accent-text);
+      background-color: var(--accent-soft);
+      box-shadow: var(--shadow-sm);
+      outline: none;
+    }
+
+    .social-links-footer {
+      margin-top: 0;
+      margin-bottom: 1rem;
+      gap: 0.6rem;
+    }
+
+    /* ==========================================================================
+       8. 頁尾（Footer）與回到頂部按鈕
+       ========================================================================== */
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      padding-block: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-tech {
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+    }
+
+    .back-to-top {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+      z-index: 900;
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ==========================================================================
+       響應式斷點（Tablet / Desktop）
+       ========================================================================== */
+    @media (min-width: 640px) {
+      .hero-cta-group {
+        flex-direction: row;
+        max-width: none;
+      }
+
+      .about-story,
+      .contact-wrapper {
+        padding: 2.25rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-block: 5.5rem;
+      }
+
+      .audio-btn-label {
+        display: inline;
+      }
+
+      .theme-pill-btn {
+        display: none;
+      }
+
+      .card-grid.cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .card-grid.cols-2,
+      .inspiration-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-layout {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2.25rem;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .nav-menu {
+        position: static;
+        flex-direction: row;
+        align-items: center;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        transform: none;
+        opacity: 1;
+        pointer-events: auto;
+        gap: 0.25rem;
+        margin-left: auto;
+        margin-right: 0.5rem;
+      }
+
+      .nav-link {
+        padding: 0.5rem 0.85rem;
+        font-size: 0.92rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-layout {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 3.5rem;
+      }
+
+      .hero-content {
+        text-align: left;
+        margin-inline: 0;
+      }
+
+      .hero-subtitle {
+        margin-inline: 0;
+      }
+
+      .hero-cta-group {
+        justify-content: flex-start;
+        margin-inline: 0;
+      }
+
+      .card-grid.learning-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .hero {
+        padding-block: 5.5rem 5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. 固定頂部導覽列 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo" aria-label="回到首頁">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <span>蔡浩介 JACKY（阿戒）</span>
+      </a>
+
+      <nav id="navMenu" class="nav-menu" aria-label="主要導覽">
+        <a href="#about" class="nav-link">關於我</a>
+        <a href="#journey" class="nav-link">轉型歷程</a>
+        <a href="#learning" class="nav-link">學習重點</a>
+        <a href="#inspiration" class="nav-link">視覺靈感</a>
+        <a href="#contact" class="nav-link">聯絡我</a>
+        <button id="mobileThemeToggle" class="theme-pill-btn" type="button" aria-label="切換深色或淺色配色">
+          <span class="theme-icon-moon" aria-hidden="true">目前：深色模式（點此切換淺色）</span>
+          <span class="theme-icon-sun" aria-hidden="true">目前：淺色模式（點此切換深色）</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="headerAudioToggle" class="audio-btn" type="button" aria-pressed="false" aria-label="播放背景音樂" title="背景音樂開關">
+          <svg class="audio-icon-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+          <svg class="audio-icon-playing" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="audio-btn-label" data-audio-label>背景音樂</span>
+        </button>
+
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="切換深色或淺色模式" title="切換深淺色模式">
+          <!-- 太陽圖示（淺色模式顯示） -->
+          <svg class="theme-icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <line x1="12" y1="1" x2="12" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="23"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="1" y1="12" x2="3" y2="12"/>
+            <line x1="21" y1="12" x2="23" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <!-- 月亮圖示（深色模式顯示） -->
+          <svg class="theme-icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+        <button id="menuToggle" class="icon-btn menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="navMenu">
+          <!-- 漢堡圖示 -->
+          <svg class="menu-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <!-- 關閉圖示 -->
+          <svg class="menu-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. 主視覺區（Hero Section） -->
+    <section id="hero" class="hero">
+      <div class="container hero-layout reveal is-visible">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>蔡浩介 · JACKY（阿戒）｜職場新鮮人 · AI 資安治理學習者</span>
+          </div>
+
+          <h1 class="hero-title">
+            你好，我是<span class="text-gradient">蔡浩介 JACKY</span><br>
+            從美髮創業到 AI 資安治理
+          </h1>
+
+          <p class="hero-subtitle">
+            大家好，我是<strong>蔡浩介</strong>，英文名字是 <strong>JACKY</strong>，大家也可以叫我<strong>阿戒</strong>。雖然沒有傳統學歷光環，但我擁有美髮創業累積的韌性與高度學習熱忱，目前正專注進修 AI 資安治理，期許用行動與責任走出跨界新路。
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#journey" class="btn btn-primary">
+              <span>探索轉型歷程</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <span>聯絡與交流</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="image-frame" data-lightbox-trigger role="button" tabindex="0" aria-label="點擊放大檢視個人形象照">
+            <img
+              src="https://img.ai365.fans/cdn-cgi/image/width=1400,quality=90,format=auto/artworks/de8e2d02-4f0c-4f36-9fcf-004014b1abc1/cjdibg2zas6.png"
+              alt="個人形象照：從美髮創業跨界轉型 AI 資安治理"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 600 720%22%3E%3Crect width=%22600%22 height=%22720%22 fill=%22%231e293b%22/%3E%3Ccircle cx=%22300%22 cy=%22280%22 r=%2295%22 fill=%22%23334155%22/%3E%3Cpath d=%22M140 590c0-88 72-160 160-160s160 72 160 160%22 fill=%22%23334155%22/%3E%3Ctext x=%22300%22 y=%22650%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2224%22%3E%E5%BD%A2%E8%B1%A1%E7%85%A7%E8%BC%89%E5%85%A5%E4%B8%AD%E6%88%96%E6%9A%AB%E7%84%A1%E6%B3%95%E9%A1%AF%E7%A4%BA%3C/text%3E%3C/svg%3E';"
+            >
+            <span class="image-zoom-hint" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                <line x1="11" y1="8" x2="11" y2="14"/>
+                <line x1="8" y1="11" x2="14" y2="11"/>
+              </svg>
+              <span>點擊放大</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 關於我與個人簡介圖卡（About Section） -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">ABOUT ME</span>
+          <h2 class="section-title">關於我與自我介紹</h2>
+          <p class="section-desc">我是蔡浩介（JACKY / 阿戒）——帶著服務業與創業的實戰底蘊，以歸零學習的心態迎接 AI 資安治理的新挑戰。</p>
+        </div>
+
+        <div class="about-layout">
+          <div class="about-story reveal" style="margin-bottom: 0;">
+            <p>
+              嗨，我是<strong>蔡浩介（JACKY，暱稱阿戒）</strong>。過去我曾任職於美髮業並累積實際的創業經驗；在第一線面對客戶、團隊與營運壓力的日子裡，培養出對<strong>細節的敏銳度</strong>、<strong>真誠的溝通能力</strong>，以及遇到突發狀況時<strong>冷靜解決問題的執行力</strong>。
+            </p>
+            <p>
+              隨著科技快速演進，我決定踏出舒適圈，展開從美髮產業到 AI 科技的跨界轉型之路，目前正全心投入 <strong>AI 資安治理</strong>領域的進修，未來也希望沿著這條道路持續深耕。
+            </p>
+            <div class="about-highlight">
+              「我是阿戒（蔡浩介 JACKY）。雖然沒有學歷，但我願意從頭學起。」——學歷不設限，我將持續透過扎實的學習與實作，打造屬於自己的跨界競爭力。
+            </div>
+          </div>
+
+          <figure class="reveal">
+            <div class="image-frame" data-lightbox-trigger role="button" tabindex="0" aria-label="點擊放大檢視個人簡介圖卡">
+              <img
+                src="https://img.ai365.fans/cdn-cgi/image/width=1400,quality=90,format=auto/artworks/de8e2d02-4f0c-4f36-9fcf-004014b1abc1/lex9tdu3n4.png"
+                alt="個人簡介圖卡：跨界轉型 AI 資安治理介紹"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 520%22%3E%3Crect width=%22800%22 height=%22520%22 fill=%22%231e293b%22/%3E%3Crect x=%2260%22 y=%2260%22 width=%22680%22 height=%22400%22 rx=%2220%22 fill=%22none%22 stroke=%22%2338bdf8%22 stroke-width=%222%22 stroke-dasharray=%228 8%22/%3E%3Ctext x=%22400%22 y=%22250%22 text-anchor=%22middle%22 fill=%22%23f8fafc%22 font-family=%22sans-serif%22 font-size=%2226%22 font-weight=%22bold%22%3E%E5%80%8B%E4%BA%BA%E7%B0%A1%E4%BB%8B%E5%9C%96%E5%8D%A1%3C/text%3E%3Ctext x=%22400%22 y=%22295%22 text-anchor=%22middle%22 fill=%22%2394a3b8%22 font-family=%22sans-serif%22 font-size=%2218%22%3E%E5%9C%96%E7%89%87%E6%9A%AB%E6%99%82%E7%84%A1%E6%B3%95%E8%BC%89%E5%85%A5%EF%BC%8C%E8%AB%8B%E7%A8%8D%E5%BE%8C%E5%86%8D%E8%A9%A6%3C/text%3E%3C/svg%3E';"
+              >
+              <span class="image-zoom-hint" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                  <line x1="11" y1="8" x2="11" y2="14"/>
+                  <line x1="8" y1="11" x2="14" y2="11"/>
+                </svg>
+                <span>放大檢視簡介</span>
+              </span>
+            </div>
+            <figcaption class="profile-card-caption">點擊簡介圖卡即可開啟燈箱放大閱讀</figcaption>
+          </figure>
+        </div>
+
+        <div class="card-grid cols-3">
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <h3 class="card-title">實戰與溝通力</h3>
+            <p class="card-text">長期在美髮業與創業現場累積客戶應對經驗，能傾聽需求、精準表達，並在不同角色間建立信任與共識。</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+            </div>
+            <h3 class="card-title">持續學習的毅力</h3>
+            <p class="card-text">清楚知道自己的起點，因此更願意投入時間與心力。從基礎概念到實作練習，每天維持穩定推進的學習節奏。</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h3 class="card-title">風險與治理思維</h3>
+            <p class="card-text">創業讓我習慣在行動前評估風險與規範；如今將這份謹慎帶入 AI 資安領域，關注資料保護、合規與信任機制。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 跨界轉型時間軸（Journey Timeline Section） -->
+    <section id="journey" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">TRANSFORMATION JOURNEY</span>
+          <h2 class="section-title">跨界轉型時間軸</h2>
+          <p class="section-desc">每一步經歷都是養分，見證從美髮產業走向 AI 資安治理的轉變過程。</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <span class="timeline-stage">階段一 · 過去累積</span>
+              <h3 class="timeline-title">美髮業實戰與創業</h3>
+              <p class="card-text">從技術服務走到經營管理，在高度重視細節與客戶滿意度的環境中，累積了抗壓性、服務洞察與營運管理經驗。</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <span class="timeline-stage">階段二 · 關鍵轉折</span>
+              <h3 class="timeline-title">跨界覺醒與方向確立</h3>
+              <p class="card-text">看見 AI 時代帶來的機會與安全挑戰，決定從美髮產業轉向 AI 科技領域，重新規劃職涯跑道，確立長期發展目標。</p>
+            </div>
+          </article>
+
+          <article class="timeline-item is-current reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <span class="timeline-stage">階段三 · 現在進行式</span>
+              <h3 class="timeline-title">AI 資安治理進修中（現在）</h3>
+              <p class="card-text">全力投入 AI 資安與治理相關課程與實作，從零開始建立知識框架，紮實打好資訊安全與風險管理的基礎。</p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-card">
+              <span class="timeline-stage">階段四 · 未來藍圖</span>
+              <h3 class="timeline-title">未來目標與深耕</h3>
+              <p class="card-text">持續鑽研 AI 資安治理領域，累積實務專案經驗，目標成為能協助企業落實 AI 安全、隱私保護與合規治理的專業人才。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. AI 資安治理學習重點（互動篩選） -->
+    <section id="learning" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">LEARNING FOCUS</span>
+          <h2 class="section-title">AI 資安治理學習重點</h2>
+          <p class="section-desc">透過系統化分類與持續進修，逐步建立兼具技術理解、合規觀念與實務協作的能力。</p>
+        </div>
+
+        <div class="filter-tabs reveal" role="tablist" aria-label="學習重點篩選">
+          <button type="button" class="tab-btn is-active" data-filter="all" role="tab" aria-selected="true">全部</button>
+          <button type="button" class="tab-btn" data-filter="governance" role="tab" aria-selected="false">AI 治理</button>
+          <button type="button" class="tab-btn" data-filter="security" role="tab" aria-selected="false">資安防護</button>
+          <button type="button" class="tab-btn" data-filter="practice" role="tab" aria-selected="false">實務與心態</button>
+        </div>
+
+        <div class="card-grid learning-grid" id="learningGrid">
+          <article class="card learning-card reveal" data-category="governance">
+            <span class="learning-tag">AI 風險與合規</span>
+            <h3 class="card-title">AI 治理與風險框架</h3>
+            <p class="card-text">學習如何辨識 AI 應用中的潛在風險、透明度要求與責任歸屬，並了解常見的 AI 治理與風險評估框架。</p>
+          </article>
+
+          <article class="card learning-card reveal" data-category="governance">
+            <span class="learning-tag">AI 風險與合規</span>
+            <h3 class="card-title">資料隱私與保護</h3>
+            <p class="card-text">理解個人資料保護原則、資料最小化與權限控管的重要性，確保 AI 系統在合法合規的前提下運用資料。</p>
+          </article>
+
+          <article class="card learning-card reveal" data-category="security">
+            <span class="learning-tag">資安防護基礎</span>
+            <h3 class="card-title">基礎資安防護觀念</h3>
+            <p class="card-text">扎實學習機密性、完整性、可用性（CIA）核心原則，以及帳號安全、網路基礎與常見威脅防護意識。</p>
+          </article>
+
+          <article class="card learning-card reveal" data-category="security">
+            <span class="learning-tag">資安防護基礎</span>
+            <h3 class="card-title">AI 代理與自動化安全</h3>
+            <p class="card-text">關注提示詞注入（Prompt Injection）、權限濫用與自動化流程的風險控管，學習如何為 AI 工具設立安全護欄。</p>
+          </article>
+
+          <article class="card learning-card reveal" data-category="practice">
+            <span class="learning-tag">實務與軟實力</span>
+            <h3 class="card-title">問題排查與邏輯分析</h3>
+            <p class="card-text">養成拆解問題、查閱文件與驗證假設的習慣，在面對陌生情境時能冷靜找出癥結並記錄解決步驟。</p>
+          </article>
+
+          <article class="card learning-card reveal" data-category="practice">
+            <span class="learning-tag">實務與軟實力</span>
+            <h3 class="card-title">跨領域溝通協作</h3>
+            <p class="card-text">結合過往第一線服務與創業經驗，練習將複雜的資安與治理規範轉化為團隊容易理解與執行的語言。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 視覺靈感與風格參考（Pinterest 專區） -->
+    <section id="inspiration" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">VISUAL INSPIRATION</span>
+          <h2 class="section-title">視覺靈感與風格參考</h2>
+          <p class="section-desc">將美髮業培養的審美與質感追求，融入現代科技與 AI 資安治理的個人品牌視覺中。</p>
+        </div>
+
+        <div class="inspiration-grid">
+          <article class="inspiration-card reveal">
+            <div>
+              <div class="inspiration-top">
+                <span class="pin-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.41 0 .86-.55 2.15-.83 3.34-.24 1 .5 1.81 1.48 1.81 1.78 0 3.14-1.88 3.14-4.59 0-2.4-1.72-4.08-4.18-4.08-2.85 0-4.52 2.14-4.52 4.35 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.31-.25 1-.28 1.14-.04.19-.15.23-.34.14-1.25-.58-2.03-2.41-2.03-3.87 0-3.15 2.29-6.05 6.6-6.05 3.47 0 6.16 2.47 6.16 5.77 0 3.44-2.17 6.21-5.18 6.21-1.01 0-1.96-.53-2.29-1.15l-.62 2.38c-.23.87-.84 1.96-1.25 2.63.94.29 1.94.45 2.97.45 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+                  </svg>
+                  <span>Pinterest 靈感 01</span>
+                </span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </div>
+              <h3 class="card-title" style="margin-top: 1.1rem;">美感與個人風格靈感</h3>
+              <p class="card-text">收藏於 Pinterest 的視覺參考素材，展現美髮創業期間對構圖、色彩與氣質的敏銳度，啟發網站的質感設計方向。</p>
+            </div>
+            <a href="https://www.pinterest.com/pin/1102396815081837841/" target="_blank" rel="noopener noreferrer" class="inspiration-link">
+              <span>前往 Pinterest 查看靈感</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </article>
+
+          <article class="inspiration-card reveal">
+            <div>
+              <div class="inspiration-top">
+                <span class="pin-badge">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.04-2.83.18-.77 1.18-5.01 1.18-5.01s-.3-.6-.3-1.49c0-1.4.81-2.44 1.82-2.44.86 0 1.27.64 1.27 1.41 0 .86-.55 2.15-.83 3.34-.24 1 .5 1.81 1.48 1.81 1.78 0 3.14-1.88 3.14-4.59 0-2.4-1.72-4.08-4.18-4.08-2.85 0-4.52 2.14-4.52 4.35 0 .86.33 1.78.75 2.28.08.1.09.19.07.29-.08.31-.25 1-.28 1.14-.04.19-.15.23-.34.14-1.25-.58-2.03-2.41-2.03-3.87 0-3.15 2.29-6.05 6.6-6.05 3.47 0 6.16 2.47 6.16 5.77 0 3.44-2.17 6.21-5.18 6.21-1.01 0-1.96-.53-2.29-1.15l-.62 2.38c-.23.87-.84 1.96-1.25 2.63.94.29 1.94.45 2.97.45 5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+                  </svg>
+                  <span>Pinterest 靈感 02</span>
+                </span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-muted);" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                  <polyline points="15 3 21 3 21 9"/>
+                  <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+              </div>
+              <h3 class="card-title" style="margin-top: 1.1rem;">跨界科技與視覺氛圍</h3>
+              <p class="card-text">結合現代感與簡約留白的風格參考，呼應從美髮美學跨界至 AI 資安治理領域時，兼具專業與俐落的個人品牌形象。</p>
+            </div>
+            <a href="https://www.pinterest.com/pin/623256035978039336/" target="_blank" rel="noopener noreferrer" class="inspiration-link">
+              <span>前往 Pinterest 查看靈感</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 聯絡與交流區（Contact Section） -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-kicker">GET IN TOUCH</span>
+          <h2 class="section-title">聯絡與交流</h2>
+          <p class="section-desc">歡迎對跨界轉型、AI 資安治理或學習交流有興趣的朋友留言聯繫！</p>
+        </div>
+
+        <div class="contact-wrapper reveal">
+          <form id="contactForm" novalidate>
+            <div class="form-group" id="groupName">
+              <label for="senderName" class="form-label">姓名 *</label>
+              <input type="text" id="senderName" class="form-control" placeholder="請輸入您的稱呼" required>
+              <p class="form-error">請填寫您的姓名。</p>
+            </div>
+
+            <div class="form-group" id="groupEmail">
+              <label for="senderEmail" class="form-label">電子郵件（Email）*</label>
+              <input type="email" id="senderEmail" class="form-control" placeholder="example@email.com" required>
+              <p class="form-error">請輸入有效的 Email 格式。</p>
+            </div>
+
+            <div class="form-group" id="groupMessage">
+              <label for="senderMessage" class="form-label">訊息內容 *</label>
+              <textarea id="senderMessage" class="form-control" placeholder="歡迎分享您的想法、建議或交流主題..." required></textarea>
+              <p class="form-error">請輸入訊息內容。</p>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <span>送出訊息</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
+
+            <div id="formSuccess" class="form-success" role="status" aria-live="polite">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <span>感謝您的留言！訊息已成功送出，我會盡快閱讀並回覆您。</span>
+            </div>
+          </form>
+
+          <!-- 社群連結區 -->
+          <div class="social-links" aria-label="社群媒體連結">
+            <a href="https://www.facebook.com/haojie.cai/" target="_blank" rel="noopener noreferrer" class="social-link-btn" aria-label="前往 Facebook 個人檔案">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H8v3.2h2.8V22h2.7z"/>
+              </svg>
+              <span>Facebook</span>
+            </a>
+            <a href="https://www.instagram.com/jk__1113_/" target="_blank" rel="noopener noreferrer" class="social-link-btn" aria-label="前往 Instagram 個人檔案">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+              <span>Instagram</span>
+            </a>
+            <a href="https://www.linkedin.com/in/%E6%B5%A9%E4%BB%8B-%E8%94%A1-173073459/" target="_blank" rel="noopener noreferrer" class="social-link-btn" aria-label="前往 LinkedIn 個人檔案">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6.94 8.5H3.56V19.5h3.38V8.5zM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92zM20.44 13.02c0-2.74-1.46-4.02-3.41-4.02-1.57 0-2.28.86-2.67 1.47V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.87-1.35 1.89-1.35 1.33 0 1.86 1.02 1.86 2.51V19.5h3.38v-6.48z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. 頁尾（Footer） -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="social-links social-links-footer" aria-label="頁尾社群連結">
+        <a href="https://www.facebook.com/haojie.cai/" target="_blank" rel="noopener noreferrer" class="social-link-btn" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M13.5 22v-8.2h2.7l.4-3.2h-3.1V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H8v3.2h2.8V22h2.7z"/>
+          </svg>
+          <span>FB</span>
+        </a>
+        <a href="https://www.instagram.com/jk__1113_/" target="_blank" rel="noopener noreferrer" class="social-link-btn" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+          </svg>
+          <span>IG</span>
+        </a>
+        <a href="https://www.linkedin.com/in/%E6%B5%A9%E4%BB%8B-%E8%94%A1-173073459/" target="_blank" rel="noopener noreferrer" class="social-link-btn" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M6.94 8.5H3.56V19.5h3.38V8.5zM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92zM20.44 13.02c0-2.74-1.46-4.02-3.41-4.02-1.57 0-2.28.86-2.67 1.47V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.87-1.35 1.89-1.35 1.33 0 1.86 1.02 1.86 2.51V19.5h3.38v-6.48z"/>
+          </svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+      <p>© <span id="currentYear">2026</span> 蔡浩介 JACKY（阿戒）· 跨界轉型｜AI 資安之路. All rights reserved.</p>
+      <p class="footer-tech">原生 HTML / CSS / JavaScript 打造 · 行動版優先 RWD · 支援深淺色模式與背景音樂開關</p>
+    </div>
+  </footer>
+
+  <!-- 原生 HTML5 背景音樂元素（預設暫停，需由使用者點擊播放） -->
+  <audio
+    id="bgMusic"
+    src="https://img.ai365.fans/artworks/de8e2d02-4f0c-4f36-9fcf-004014b1abc1/d3jt5ue06x.mp3"
+    loop
+    preload="metadata"
+  ></audio>
+
+  <!-- 行動版優先懸浮背景音樂膠囊控制 -->
+  <div class="audio-pill-dock" aria-live="polite">
+    <button id="floatingAudioToggle" class="audio-pill" type="button" aria-pressed="false" aria-label="播放背景音樂">
+      <svg class="audio-icon-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="23" y1="9" x2="17" y2="15"/>
+        <line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+      <svg class="audio-icon-playing" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+      </svg>
+      <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span data-audio-label>背景音樂：已暫停</span>
+    </button>
+    <div id="audioStatus" class="audio-status-toast" hidden></div>
+  </div>
+
+  <!-- 原生 Lightbox 燈箱預覽 -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大預覽" hidden>
+    <button id="lightboxClose" class="lightbox-close" type="button" aria-label="關閉預覽">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <div class="lightbox-dialog">
+      <img id="lightboxImg" class="lightbox-img" src="" alt="">
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- 回到頂部按鈕 -->
+  <button id="backToTop" class="back-to-top" type="button" aria-label="回到頂部" title="回到頂部">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------
+         1. 深色 / 淺色模式切換與 localStorage 偏好記憶（site-theme）
+         ------------------------------------------------------------------ */
+      const rootEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggle');
+      const mobileThemeToggleBtn = document.getElementById('mobileThemeToggle');
+      const THEME_STORAGE_KEY = 'site-theme';
+
+      function getSystemTheme() {
+        try {
+          if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+            return 'light';
+          }
+        } catch (err) {
+          // 忽略媒體查詢錯誤
+        }
+        return 'dark';
+      }
+
+      function applyTheme(theme, persist) {
+        const normalized = theme === 'light' ? 'light' : 'dark';
+        rootEl.setAttribute('data-theme', normalized);
+        if (themeToggleBtn) {
+          themeToggleBtn.setAttribute('aria-pressed', String(normalized === 'light'));
+        }
+        if (persist) {
+          try {
+            localStorage.setItem(THEME_STORAGE_KEY, normalized);
+          } catch (err) {
+            // 忽略儲存錯誤
+          }
+        }
+      }
+
+      (function initTheme() {
+        let initialTheme = null;
+        try {
+          const saved = localStorage.getItem(THEME_STORAGE_KEY);
+          if (saved === 'light' || saved === 'dark') {
+            initialTheme = saved;
+          }
+        } catch (err) {
+          // 忽略讀取錯誤
+        }
+        applyTheme(initialTheme || getSystemTheme(), false);
+      })();
+
+      function handleThemeToggle() {
+        const current = rootEl.getAttribute('data-theme');
+        applyTheme(current === 'light' ? 'dark' : 'light', true);
+      }
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', handleThemeToggle);
+      }
+      if (mobileThemeToggleBtn) {
+        mobileThemeToggleBtn.addEventListener('click', function () {
+          handleThemeToggle();
+          closeMobileMenu();
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         1b. 原生 HTML5 背景音樂開關（預設暫停、支援狀態提示與錯誤處理）
+         ------------------------------------------------------------------ */
+      const bgMusic = document.getElementById('bgMusic');
+      const headerAudioToggle = document.getElementById('headerAudioToggle');
+      const floatingAudioToggle = document.getElementById('floatingAudioToggle');
+      const audioStatus = document.getElementById('audioStatus');
+      const AUDIO_UI_PREF_KEY = 'site-music-ui-pref';
+
+      function setAudioStatus(message, state) {
+        if (!audioStatus) return;
+        if (!message) {
+          audioStatus.hidden = true;
+          audioStatus.textContent = '';
+          audioStatus.removeAttribute('data-state');
+          return;
+        }
+        audioStatus.textContent = message;
+        audioStatus.dataset.state = state || 'info';
+        audioStatus.hidden = false;
+      }
+
+      function syncAudioButtons(isPlaying) {
+        const buttons = [headerAudioToggle, floatingAudioToggle].filter(Boolean);
+        buttons.forEach(function (btn, idx) {
+          btn.setAttribute('aria-pressed', String(isPlaying));
+          btn.setAttribute('aria-label', isPlaying ? '暫停背景音樂' : '播放背景音樂');
+
+          const mutedIcon = btn.querySelector('.audio-icon-muted');
+          const playingIcon = btn.querySelector('.audio-icon-playing');
+          if (mutedIcon) mutedIcon.style.display = isPlaying ? 'none' : 'block';
+          if (playingIcon) playingIcon.style.display = isPlaying ? 'block' : 'none';
+
+          const labelEl = btn.querySelector('[data-audio-label]');
+          if (labelEl) {
+            if (idx === 0) {
+              labelEl.textContent = isPlaying ? '音樂播放中' : '背景音樂';
+            } else {
+              labelEl.textContent = isPlaying ? '背景音樂：播放中' : '背景音樂：已暫停';
+            }
+          }
+        });
+      }
+
+      function saveAudioUiPref(wantPlay) {
+        try {
+          localStorage.setItem(AUDIO_UI_PREF_KEY, wantPlay ? 'play' : 'pause');
+        } catch (err) {
+          // 忽略儲存錯誤
+        }
+      }
+
+      async function toggleBackgroundMusic() {
+        if (!bgMusic) return;
+
+        if (!bgMusic.paused) {
+          bgMusic.pause();
+          saveAudioUiPref(false);
+          syncAudioButtons(false);
+          setAudioStatus('已暫停背景音樂', 'info');
+          return;
+        }
+
+        try {
+          setAudioStatus('正在載入背景音樂...', 'info');
+          const playPromise = bgMusic.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            await playPromise;
+          }
+          saveAudioUiPref(true);
+          syncAudioButtons(true);
+          setAudioStatus('背景音樂循環播放中', 'info');
+        } catch (err) {
+          syncAudioButtons(false);
+          const isBlocked = err && (err.name === 'NotAllowedError' || err.name === 'AbortError');
+          setAudioStatus(
+            isBlocked
+              ? '瀏覽器阻擋了音訊播放，請再次點擊按鈕啟動。'
+              : '背景音樂目前無法播放，請稍後再試。',
+            'error'
+          );
+        }
+      }
+
+      if (bgMusic) {
+        bgMusic.addEventListener('play', function () {
+          syncAudioButtons(true);
+        });
+        bgMusic.addEventListener('pause', function () {
+          syncAudioButtons(false);
+        });
+        bgMusic.addEventListener('error', function () {
+          syncAudioButtons(false);
+          setAudioStatus('音訊來源載入失敗，請檢查網路或稍後再試。', 'error');
+        });
+      }
+
+      if (headerAudioToggle) {
+        headerAudioToggle.addEventListener('click', toggleBackgroundMusic);
+      }
+      if (floatingAudioToggle) {
+        floatingAudioToggle.addEventListener('click', toggleBackgroundMusic);
+      }
+
+      syncAudioButtons(false);
+
+      /* ------------------------------------------------------------------
+         2. 手機版漢堡選單開關與點擊連結自動收合
+         ------------------------------------------------------------------ */
+      const menuToggleBtn = document.getElementById('menuToggle');
+      const navMenu = document.getElementById('navMenu');
+      const navLinks = navMenu ? navMenu.querySelectorAll('.nav-link') : [];
+
+      function closeMobileMenu() {
+        if (!navMenu || !menuToggleBtn) return;
+        navMenu.classList.remove('is-open');
+        menuToggleBtn.setAttribute('aria-expanded', 'false');
+        menuToggleBtn.setAttribute('aria-label', '開啟選單');
+      }
+
+      if (menuToggleBtn && navMenu) {
+        menuToggleBtn.addEventListener('click', function () {
+          const isOpen = navMenu.classList.toggle('is-open');
+          menuToggleBtn.setAttribute('aria-expanded', String(isOpen));
+          menuToggleBtn.setAttribute('aria-label', isOpen ? '關閉選單' : '開啟選單');
+        });
+
+        navLinks.forEach(function (link) {
+          link.addEventListener('click', closeMobileMenu);
+        });
+
+        document.addEventListener('click', function (event) {
+          const isClickInsideHeader = event.target.closest('.site-header');
+          if (!isClickInsideHeader && navMenu.classList.contains('is-open')) {
+            closeMobileMenu();
+          }
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         3. 捲動淡入動畫（原生 IntersectionObserver）
+         ------------------------------------------------------------------ */
+      const revealItems = document.querySelectorAll('.reveal');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+
+        revealItems.forEach(function (item) {
+          observer.observe(item);
+        });
+      } else {
+        revealItems.forEach(function (item) {
+          item.classList.add('is-visible');
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         4. AI 資安治理學習重點篩選標籤（Tabs）
+         ------------------------------------------------------------------ */
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const learningCards = document.querySelectorAll('.learning-card');
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const selectedFilter = btn.getAttribute('data-filter');
+
+          tabButtons.forEach(function (b) {
+            const isActive = b === btn;
+            b.classList.toggle('is-active', isActive);
+            b.setAttribute('aria-selected', String(isActive));
+          });
+
+          learningCards.forEach(function (card) {
+            const category = card.getAttribute('data-category');
+            const shouldShow = selectedFilter === 'all' || category === selectedFilter;
+            if (shouldShow) {
+              card.classList.remove('is-hidden');
+              card.classList.add('is-visible');
+            } else {
+              card.classList.add('is-hidden');
+            }
+          });
+        });
+      });
+
+      /* ------------------------------------------------------------------
+         5. 聯絡表單原生 JavaScript 驗證與送出提示
+         ------------------------------------------------------------------ */
+      const contactForm = document.getElementById('contactForm');
+      const senderName = document.getElementById('senderName');
+      const senderEmail = document.getElementById('senderEmail');
+      const senderMessage = document.getElementById('senderMessage');
+      const groupName = document.getElementById('groupName');
+      const groupEmail = document.getElementById('groupEmail');
+      const groupMessage = document.getElementById('groupMessage');
+      const formSuccess = document.getElementById('formSuccess');
+
+      function validateEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      }
+
+      function setFieldError(groupEl, hasError) {
+        if (!groupEl) return;
+        groupEl.classList.toggle('has-error', hasError);
+      }
+
+      if (contactForm) {
+        [
+          { input: senderName, group: groupName },
+          { input: senderEmail, group: groupEmail },
+          { input: senderMessage, group: groupMessage }
+        ].forEach(function (pair) {
+          if (pair.input) {
+            pair.input.addEventListener('input', function () {
+              setFieldError(pair.group, false);
+              if (formSuccess) formSuccess.classList.remove('is-visible');
+            });
+          }
+        });
+
+        contactForm.addEventListener('submit', function (event) {
+          event.preventDefault();
+
+          const nameVal = senderName.value.trim();
+          const emailVal = senderEmail.value.trim();
+          const messageVal = senderMessage.value.trim();
+
+          let isValid = true;
+
+          if (!nameVal) {
+            setFieldError(groupName, true);
+            isValid = false;
+          } else {
+            setFieldError(groupName, false);
+          }
+
+          if (!emailVal || !validateEmail(emailVal)) {
+            setFieldError(groupEmail, true);
+            isValid = false;
+          } else {
+            setFieldError(groupEmail, false);
+          }
+
+          if (!messageVal) {
+            setFieldError(groupMessage, true);
+            isValid = false;
+          } else {
+            setFieldError(groupMessage, false);
+          }
+
+          if (!isValid) return;
+
+          contactForm.reset();
+          if (formSuccess) {
+            formSuccess.classList.add('is-visible');
+          }
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         6. 回到頂部按鈕與年份自動更新
+         ------------------------------------------------------------------ */
+      const backToTopBtn = document.getElementById('backToTop');
+      const yearEl = document.getElementById('currentYear');
+
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      function updateBackToTopVisibility() {
+        if (!backToTopBtn) return;
+        const shouldShow = window.scrollY > 360;
+        backToTopBtn.classList.toggle('is-visible', shouldShow);
+      }
+
+      window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+      updateBackToTopVisibility();
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', function () {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         7. 原生 Lightbox 燈箱放大預覽（支援點擊背景與 ESC 鍵關閉）
+         ------------------------------------------------------------------ */
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxCloseBtn = document.getElementById('lightboxClose');
+      const lightboxTriggers = document.querySelectorAll('[data-lightbox-trigger]');
+
+      function openLightbox(src, alt) {
+        if (!lightbox || !lightboxImg) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = alt || '放大預覽圖片';
+        if (lightboxCaption) lightboxCaption.textContent = alt || '';
+        lightbox.hidden = false;
+        requestAnimationFrame(function () {
+          lightbox.classList.add('is-open');
+        });
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLightbox() {
+        if (!lightbox || !lightbox.classList.contains('is-open')) return;
+        lightbox.classList.remove('is-open');
+        document.body.style.overflow = '';
+        setTimeout(function () {
+          if (!lightbox.classList.contains('is-open')) {
+            lightbox.hidden = true;
+            if (lightboxImg) lightboxImg.src = '';
+          }
+        }, 250);
+      }
+
+      lightboxTriggers.forEach(function (trigger) {
+        const img = trigger.querySelector('img');
+        if (!img) return;
+
+        function handleOpen() {
+          openLightbox(img.currentSrc || img.src, img.alt);
+        }
+
+        trigger.addEventListener('click', handleOpen);
+        trigger.addEventListener('keydown', function (event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            handleOpen();
+          }
+        });
+      });
+
+      if (lightboxCloseBtn) {
+        lightboxCloseBtn.addEventListener('click', closeLightbox);
+      }
+
+      if (lightbox) {
+        lightbox.addEventListener('click', function (event) {
+          if (event.target === lightbox) {
+            closeLightbox();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
